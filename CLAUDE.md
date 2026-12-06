@@ -57,6 +57,7 @@ Mercury is a native Rust + egui API client. Requests are plain JSON files in a f
 - History is appended on a background thread; every read-modify-write of it takes `storage::history_lock`.
 - TLS is rustls on `ring` (reqwest's `rustls-no-provider`); `http::client` installs the provider. Don't re-enable reqwest's default features: they bring back aws-lc (+1.4 MB).
 - `eframe` and `egui_kittest` versions move together; dependabot ignores their minor bumps.
+- `eframe` is built without default features, so `wayland` and `x11` are listed by hand. Drop `wayland` and Mercury won't start on a Wayland desktop (winit opens a Wayland window that glutin can't draw into). Tests don't catch it: run the binary on a real Wayland session.
 - `smoke_test` sets `MERCURY_HOME` for the whole process, so keep it the only test that touches storage on disk.
 - Disabled `# Header` lines are saved in `RequestFile::disabled_headers` and loaded back after the enabled ones (`kv::file_headers_text`). Their order relative to enabled lines isn't kept.
 - A gitleaks pre-commit hook may reject credential-looking literals in tests (`-u user:pass`). Build them with `format!`.
