@@ -1743,6 +1743,8 @@ impl MercuryApp {
                 } else {
                     ThemeMode::Dark
                 };
+                // the palette for this frame is already chosen: draw another
+                self.ctx.request_repaint();
             }
             Action::ImportPostman => self.start_import(&POSTMAN),
             Action::ImportInsomnia => self.start_import(&INSOMNIA),

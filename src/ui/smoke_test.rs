@@ -1510,3 +1510,17 @@ fn open_send_edit_and_save() {
     sync.run_steps(1);
     assert!(sync.state().body_layout.is_none());
 }
+
+/// ⌘D changes the theme mode mid-frame, after the palette for that frame was
+/// chosen: without a repaint, an idle window kept the old palette until the
+/// mouse moved.
+#[test]
+fn toggling_the_theme_repaints_at_once() {
+    let mut h = window(MercuryApp::new(&egui::Context::default()), 900.0, 600.0);
+    h.run();
+    assert!(!h.ctx.has_requested_repaint(), "the window settles");
+    let before = h.state().theme_mode;
+    h.state_mut().run(super::app::Action::ToggleTheme);
+    assert!(h.ctx.has_requested_repaint());
+    h.state_mut().theme_mode = before;
+}

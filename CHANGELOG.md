@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-06
+
+A new look, graphite and silver instead of violet, with a flat icon and a rebuilt website; the environment editor scrolls instead of growing past the window; and a handful of fixes.
+
 ### Changed
 
 - A new look: graphite and silver instead of violet, in both themes. **Send** is a silver (light theme: graphite) button, the selected request and tab are a plain surface step, and the only colours left are the ones that mean something: HTTP methods, statuses and the response's JSON. POST is blue, so it no longer looks like a selection.
@@ -16,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- On Linux, Mercury failed to start on a Wayland desktop (the default on Ubuntu and Fedora GNOME) with "provided native window is not supported". It is now built with Wayland and X11 support.
+- **Toggle light / dark** (`⌘ D`) took effect only when the mouse next moved.
+- Updated `cookie` and `url` for two security advisories (RUSTSEC-2026-0594, RUSTSEC-2026-0592).
 - An environment named with `..` (`.env.v1..v2`) was listed but couldn't be opened, edited or used.
 - Importing from Postman: Basic auth with `{{variables}}` is reported instead of base64-encoded out of reach of substitution (as Insomnia's import already did), and a lowercase `content-type` header no longer gets a second `Content-Type` beside it.
 - **Revert to saved** keeps the response's tab and its "from .env.x" label, as reloading a file changed on disk already did.

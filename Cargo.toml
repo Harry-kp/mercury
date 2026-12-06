@@ -1,6 +1,6 @@
 [package]
 name = "mercury"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2021"
 description = "A fast, minimal API client for developers"
 authors = ["Harshit Chaudhary <harrykumar.kp@gmail.com>"]
@@ -11,7 +11,7 @@ keywords = ["api", "rest", "http", "client", "developer-tools"]
 categories = ["development-tools", "network-programming"]
 
 [dependencies]
-eframe = { version = "0.33", default-features = false, features = ["glow", "default_fonts", "accesskit"] }
+eframe = { version = "0.33", default-features = false, features = ["glow", "default_fonts", "accesskit", "wayland", "x11"] }
 # rustls on `ring` instead of the default aws-lc-rs: the same TLS stack
 # (OS trust store via rustls-platform-verifier) at a fraction of the size.
 # `json` is unused (bodies go through serde_json directly).
