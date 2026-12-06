@@ -17,12 +17,12 @@ W, H, FPS = 1600, 1000, 30           # render size / rate
 SHOT = (3200, 2000)                   # captured app frame size (2x, so zooms stay sharp)
 
 # Mercury's own palette (src/ui/theme.rs) so the film matches the product
-BG        = (11, 13, 16)
-PANEL     = (18, 21, 25)
-INK       = (228, 232, 238)
-MUTED     = (152, 161, 174)
-ACCENT    = (167, 139, 250)
-ACCENT_HI = (196, 181, 253)
+BG        = (11, 11, 12)
+PANEL     = (17, 17, 19)
+INK       = (237, 237, 239)
+MUTED     = (166, 166, 174)
+ACCENT    = (217, 217, 222)
+ACCENT_HI = (244, 244, 245)
 GREEN     = (74, 222, 128)
 AMBER     = (251, 191, 36)
 ROSE      = (251, 113, 133)

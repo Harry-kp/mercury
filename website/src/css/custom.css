@@ -1,195 +1,148 @@
 /**
- * Mercury Documentation Theme
- * Inspired by Stripe, Linear, and the Mercury landing page
- * Dark-first, minimal, premium aesthetic
+ * Mercury's site theme. The palette mirrors src/ui/theme.rs (Quicksilver):
+ * graphite and silver chrome, no accent hue. Keep the two in sync.
  */
 
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
-/* ============================================
-   ROOT VARIABLES
-   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  /* Mercury Brand Colors */
-  --ifm-color-primary: #00ff88;
-  --ifm-color-primary-dark: #00cc6a;
-  --ifm-color-primary-darker: #00b35c;
-  --ifm-color-primary-darkest: #008045;
-  --ifm-color-primary-light: #33ffa0;
-  --ifm-color-primary-lighter: #66ffb8;
-  --ifm-color-primary-lightest: #99ffd0;
-
-  /* Typography */
   --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --ifm-font-family-monospace: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
-  --ifm-heading-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-  /* Layout */
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-heading-font-weight: 600;
   --ifm-code-font-size: 90%;
   --doc-sidebar-width: 280px;
   --ifm-navbar-height: 60px;
-
-  /* Borders */
   --ifm-border-radius: 8px;
-
-  /* Announcement Bar Variables (Default/Dark) */
-  --announcement-bg: #1a1a1a;
-  --announcement-text: #ffffff;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Dark Mode (Default) */
 [data-theme='dark'] {
-  /* Backgrounds - matching Mercury landing page */
-  --ifm-background-color: #000000;
-  --ifm-background-surface-color: #0a0a0a;
-  --ifm-navbar-background-color: rgba(0, 0, 0, 0.95);
-  --ifm-footer-background-color: #000000;
-  --ifm-toc-border-color: #222222;
+  --m-bg: #111113;
+  --m-panel: #0b0b0c;
+  --m-card: #18181b;
+  --m-elevated: #1f1f23;
+  --m-border: #242428;
+  --m-border-strong: #36363c;
+  --m-text: #ededef;
+  --m-muted: #a6a6ae;
+  --m-faint: #878790;
+  --m-accent: #d9d9de;
+  --m-on-accent: #111113;
+  --m-hover: rgba(255, 255, 255, 0.04);
+  --m-selected: rgba(255, 255, 255, 0.07);
+  /* method and syntax hues, as in the app */
+  --m-get: #4ade80;
+  --m-post: #60a5fa;
+  --m-put: #fbbf24;
+  --m-patch: #2dd4bf;
+  --m-delete: #fb7185;
+  --m-key: #9ccbf2;
+  --m-number: #f4b183;
+  --m-bool: #7dd3b5;
 
-  /* Text */
-  --ifm-color-content: #ffffff;
-  --ifm-color-content-secondary: #888888;
-  --ifm-heading-color: #ffffff;
-
-  /* Cards and surfaces */
-  --ifm-card-background-color: #111111;
-  --ifm-code-background: #0d0d0d;
-
-  /* Borders */
-  --ifm-color-emphasis-300: #222222;
-  --ifm-hr-border-color: #222222;
-
-  /* Sidebar */
-  --doc-sidebar-background-color: #0a0a0a;
-
-  /* Links */
-  --ifm-link-color: #00ff88;
-  --ifm-link-hover-color: #00cc6a;
-
-  /* Menu */
-  --ifm-menu-color: #888888;
-  --ifm-menu-color-active: #00ff88;
-  --ifm-menu-color-background-active: rgba(0, 255, 136, 0.1);
-  --ifm-menu-color-background-hover: rgba(255, 255, 255, 0.05);
+  --ifm-color-primary: #d9d9de;
+  --ifm-color-primary-dark: #c4c4ca;
+  --ifm-color-primary-darker: #b9b9c0;
+  --ifm-color-primary-darkest: #9a9aa2;
+  --ifm-color-primary-light: #e6e6ea;
+  --ifm-color-primary-lighter: #ededef;
+  --ifm-color-primary-lightest: #f4f4f5;
 }
 
-/* Light Mode - Premium light theme */
 [data-theme='light'] {
-  /* Backgrounds */
-  --ifm-background-color: #ffffff;
-  --ifm-background-surface-color: #f8f9fa;
-  --ifm-navbar-background-color: rgba(255, 255, 255, 0.95);
-  --ifm-footer-background-color: #f8f9fa;
-  --ifm-toc-border-color: #e5e7eb;
+  --m-bg: #ffffff;
+  --m-panel: #f6f6f7;
+  --m-card: #ffffff;
+  --m-elevated: #ffffff;
+  --m-border: #e6e6e9;
+  --m-border-strong: #cfcfd4;
+  --m-text: #111113;
+  --m-muted: #4d4d55;
+  --m-faint: #6b6b73;
+  --m-accent: #27272a;
+  --m-on-accent: #ffffff;
+  --m-hover: rgba(0, 0, 0, 0.035);
+  --m-selected: rgba(0, 0, 0, 0.07);
+  --m-get: #15803d;
+  --m-post: #1d4ed8;
+  --m-put: #b45309;
+  --m-patch: #0f766e;
+  --m-delete: #be123c;
+  --m-key: #1e5a9e;
+  --m-number: #b4470c;
+  --m-bool: #0f766e;
 
-  /* Text */
-  --ifm-color-content: #1f2937;
-  --ifm-color-content-secondary: #6b7280;
-  --ifm-heading-color: #111827;
-
-  /* Cards and surfaces */
-  --ifm-card-background-color: #ffffff;
-  --ifm-code-background: #f3f4f6;
-
-  /* Borders */
-  --ifm-color-emphasis-300: #e5e7eb;
-  --ifm-hr-border-color: #e5e7eb;
-
-  /* Sidebar */
-  --doc-sidebar-background-color: #f9fafb;
-
-  /* Links - darker green for better contrast */
-  --ifm-link-color: #059669;
-  --ifm-link-hover-color: #047857;
-
-  /* Menu */
-  --ifm-menu-color: #4b5563;
-  --ifm-menu-color-active: #059669;
-  --ifm-menu-color-background-active: rgba(5, 150, 105, 0.1);
-  --ifm-menu-color-background-hover: rgba(0, 0, 0, 0.04);
-
-  /* Announcement Bar Variables */
-  --announcement-bg: #111827;
-  --announcement-text: #ffffff;
-
-  /* Primary color - darker for light mode contrast */
-  --ifm-color-primary: #059669;
-  --ifm-color-primary-dark: #047857;
-  --ifm-color-primary-darker: #065f46;
-  --ifm-color-primary-darkest: #064e3b;
-  --ifm-color-primary-light: #10b981;
-  --ifm-color-primary-lighter: #34d399;
-  --ifm-color-primary-lightest: #6ee7b7;
+  --ifm-color-primary: #27272a;
+  --ifm-color-primary-dark: #18181b;
+  --ifm-color-primary-darker: #111113;
+  --ifm-color-primary-darkest: #000000;
+  --ifm-color-primary-light: #3f3f46;
+  --ifm-color-primary-lighter: #52525b;
+  --ifm-color-primary-lightest: #71717a;
 }
 
-/* Light mode specific overrides */
-[data-theme='light'] .navbar {
-  border-bottom: 1px solid #e5e7eb;
+[data-theme='dark'],
+[data-theme='light'] {
+  --ifm-background-color: var(--m-bg);
+  --ifm-background-surface-color: var(--m-panel);
+  --ifm-navbar-background-color: var(--m-panel);
+  --ifm-footer-background-color: var(--m-panel);
+  --ifm-toc-border-color: var(--m-border);
+  --ifm-color-content: var(--m-text);
+  --ifm-color-content-secondary: var(--m-muted);
+  --ifm-heading-color: var(--m-text);
+  --ifm-card-background-color: var(--m-card);
+  --ifm-code-background: var(--m-panel);
+  --ifm-color-emphasis-300: var(--m-border);
+  --ifm-hr-border-color: var(--m-border);
+  --doc-sidebar-background-color: var(--m-panel);
+  /* the accent is a neutral, so links are told apart by an underline */
+  --ifm-link-color: var(--m-text);
+  --ifm-link-hover-color: var(--m-text);
+  --ifm-link-decoration: underline;
+  --ifm-link-hover-decoration: underline;
+  --ifm-menu-color: var(--m-muted);
+  --ifm-menu-color-active: var(--m-text);
+  --ifm-menu-color-background-active: var(--m-selected);
+  --ifm-menu-color-background-hover: var(--m-hover);
 }
 
-[data-theme='light'] .footer {
-  background: #f8f9fa;
-  border-top: 1px solid #e5e7eb;
+a {
+  text-decoration-color: var(--m-border-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 120ms var(--ease);
 }
 
-[data-theme='light'] .footer__title {
-  color: #111827;
+a:hover {
+  text-decoration-color: currentColor;
 }
 
-[data-theme='light'] .footer__link-item {
-  color: #6b7280;
+/* navigation, menus and the footer are lists of links: no underline */
+.navbar a,
+.menu a,
+.footer a,
+.table-of-contents a,
+.pagination-nav a,
+.breadcrumbs a {
+  text-decoration: none;
 }
 
-[data-theme='light'] .footer__link-item:hover {
-  color: #059669;
+:focus-visible {
+  outline: 2px solid var(--m-accent);
+  outline-offset: 2px;
 }
 
-[data-theme='light'] .footer__copyright {
-  color: #9ca3af;
-}
-
-[data-theme='light'] th {
-  background: #f9fafb;
-}
-
-[data-theme='light'] tr:hover {
-  background: rgba(0, 0, 0, 0.02);
-}
-
-[data-theme='light'] .admonition {
-  background: rgba(0, 0, 0, 0.02);
-}
-
-[data-theme='light'] pre {
-  border-color: #e5e7eb;
-}
-
-[data-theme='light'] code {
-  color: #059669;
-}
-
-[data-theme='light'] kbd {
-  background: #f3f4f6;
-  border-color: #d1d5db;
-  color: #374151;
-}
-
-/* ============================================
-   NAVBAR
-   ============================================ */
+/* Navbar */
 
 .navbar {
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--ifm-toc-border-color);
+  border-bottom: 1px solid var(--m-border);
   box-shadow: none;
 }
 
 .navbar__title {
-  font-family: 'JetBrains Mono', monospace;
   font-weight: 600;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .navbar__link {
@@ -197,150 +150,91 @@
   font-size: 14px;
 }
 
-.navbar__link--active {
-  color: var(--ifm-color-primary);
-}
-
-/* ============================================
-   SEARCH BAR (Centered React-like Design)
-   ============================================ */
-
-/* Container centering - Target the specific search item */
-.navbar__items--right {
-  display: flex;
-  align-items: center;
-}
-
-/* Force the search container to be absolute centered */
-.navbar__items--right>.navbar__item:last-child {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0 !important;
-  width: 100%;
-  max-width: 500px;
-  display: flex !important;
-  justify-content: center;
-}
-
-/* Search Wrapper from Plugin */
-.searchBox_ZlJk {
-  width: 100%;
-  padding: 0 !important;
-}
-
-/* Search Input Styling */
-.navbar__search-input,
-.searchBox_ZlJk input {
-  background-color: var(--ifm-background-surface-color) !important;
-  border: 1px solid var(--ifm-toc-border-color) !important;
-  border-radius: 99px !important;
-  padding: 0.5rem 1rem 0.5rem 2.5rem !important;
-  width: 100% !important;
-  height: 40px !important;
-  transition: all 0.2s ease;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23888888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>') !important;
-  background-position: 12px center !important;
-  background-repeat: no-repeat !important;
-  outline: none !important;
+.navbar__search-input {
+  background-color: var(--m-bg);
+  border: 1px solid var(--m-border);
+  border-radius: 8px;
+  height: 36px;
+  transition: border-color 120ms var(--ease);
 }
 
 .navbar__search-input:focus {
-  border-color: var(--ifm-color-primary) !important;
-  box-shadow: 0 0 0 2px rgba(var(--ifm-color-primary), 0.2) !important;
+  border-color: var(--m-border-strong);
 }
 
-/* Hide on mobile/tablet to avoid overlap */
-@media (max-width: 996px) {
-  .navbar__search {
-    display: none;
-  }
-}
+/* Sidebar */
 
 .menu {
   font-size: 14px;
-  padding: 1rem;
+  padding: 16px;
 }
 
 .menu__link {
-  border-radius: 6px;
-  padding: 8px 12px;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
   font-weight: 500;
 }
 
-.menu__link--active {
-  background: var(--ifm-menu-color-background-active);
-}
-
 .menu__list-item-collapsible {
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-.theme-doc-sidebar-menu>.menu__list-item:not(:first-child) {
+.theme-doc-sidebar-menu > .menu__list-item:not(:first-child) {
   margin-top: 8px;
 }
 
-/* Category headers */
 .menu__link--sublist {
   font-weight: 600;
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.5px;
-  color: var(--ifm-color-content-secondary);
+  color: var(--m-text);
 }
 
-/* ============================================
-   CONTENT
-   ============================================ */
+/* Content */
 
 .markdown {
   line-height: 1.7;
 }
 
 .markdown h1 {
-  font-size: 2.5rem;
-  font-weight: 800;
+  font-size: 2.25rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  margin-bottom: 1.5rem;
+  margin-bottom: 24px;
 }
 
 .markdown h2 {
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-top: 3rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--ifm-hr-border-color);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 48px;
+  margin-bottom: 16px;
 }
 
 .markdown h3 {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  margin-top: 2rem;
+  margin-top: 32px;
 }
 
-.markdown p {
-  margin-bottom: 1.25rem;
-  color: var(--ifm-color-content);
-}
-
-/* ============================================
-   CODE BLOCKS
-   ============================================ */
+/* Code */
 
 code {
-  background: var(--ifm-code-background);
+  background: var(--m-panel);
+  border: 1px solid var(--m-border);
   border-radius: 4px;
-  padding: 2px 6px;
-  font-size: 0.9em;
+  padding: 1px 6px;
+  font-size: 0.875em;
 }
 
 pre {
-  background: var(--ifm-code-background) !important;
-  border: 1px solid var(--ifm-toc-border-color);
+  background: var(--m-panel) !important;
+  border: 1px solid var(--m-border);
   border-radius: 8px;
-  padding: 1rem;
+}
+
+pre code {
+  border: 0;
 }
 
 .prism-code {
@@ -348,51 +242,17 @@ pre {
   line-height: 1.6;
 }
 
-/* ============================================
-   ADMONITIONS / CALLOUTS
-   ============================================ */
+/* Admonitions keep Infima's meaning colors, on a quiet surface */
 
-.admonition {
+.admonition,
+.theme-admonition {
   border-radius: 8px;
-  border-left-width: 4px;
-  margin-bottom: 1.5rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--m-panel);
+  border: 1px solid var(--m-border);
+  border-left-width: 3px;
 }
 
-.admonition-heading {
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.5px;
-}
-
-/* Tip - Green */
-.admonition-tip {
-  border-left-color: var(--ifm-color-primary);
-}
-
-.admonition-tip .admonition-heading {
-  color: var(--ifm-color-primary);
-}
-
-/* Info - Blue */
-.admonition-info {
-  border-left-color: #3b82f6;
-}
-
-/* Warning - Yellow */
-.admonition-warning {
-  border-left-color: #f59e0b;
-}
-
-/* Danger - Red */
-.admonition-danger {
-  border-left-color: #ef4444;
-}
-
-/* ============================================
-   TABLES
-   ============================================ */
+/* Tables */
 
 table {
   display: table;
@@ -404,197 +264,95 @@ table {
 th,
 td {
   padding: 12px 16px;
-  border: 1px solid var(--ifm-toc-border-color);
+  border: 1px solid var(--m-border);
 }
 
 th {
-  background: var(--ifm-background-surface-color);
-  font-weight: 600;
+  background: var(--m-panel);
+  font-weight: 500;
   text-align: left;
 }
 
-[data-theme='dark'] tr:hover {
-  background: rgba(255, 255, 255, 0.02);
-}
-
-/* ============================================
-   FOOTER
-   ============================================ */
+/* Footer */
 
 .footer {
-  border-top: 1px solid var(--ifm-toc-border-color);
-  padding: 3rem 0;
+  border-top: 1px solid var(--m-border);
+  padding: 48px 0;
+}
+
+.footer--dark {
+  --ifm-footer-background-color: var(--m-panel);
+  --ifm-footer-color: var(--m-muted);
+  --ifm-footer-link-color: var(--m-muted);
+  --ifm-footer-title-color: var(--m-text);
 }
 
 .footer__title {
   font-weight: 600;
   font-size: 14px;
-  color: var(--ifm-color-content);
 }
 
 .footer__link-item {
   font-size: 14px;
-  color: var(--ifm-color-content-secondary);
+}
+
+.footer__link-item:hover {
+  color: var(--m-text);
 }
 
 .footer__copyright {
   font-size: 13px;
-  color: var(--ifm-color-content-secondary);
-  margin-top: 2rem;
+  color: var(--m-faint);
+  margin-top: 32px;
 }
 
-/* ============================================
-   BUTTONS / CTAs
-   ============================================ */
-
-.button--primary {
-  background: var(--ifm-color-primary);
-  color: #000000;
-  font-weight: 600;
-  border: none;
-}
-
-.button--primary:hover {
-  background: var(--ifm-color-primary-dark);
-  color: #000000;
-}
-
-/* ============================================
-   TABLE OF CONTENTS
-   ============================================ */
+/* Table of contents */
 
 .table-of-contents {
   font-size: 13px;
 }
 
 .table-of-contents__link {
-  color: var(--ifm-color-content-secondary);
+  color: var(--m-muted);
 }
 
 .table-of-contents__link--active {
-  color: var(--ifm-color-primary);
+  color: var(--m-text);
   font-weight: 500;
 }
 
-/* ============================================
-   SEARCH (Placeholder styling)
-   ============================================ */
-
-.DocSearch-Button {
-  background: var(--ifm-background-surface-color) !important;
-  border: 1px solid var(--ifm-toc-border-color) !important;
-  border-radius: 8px !important;
-}
-
-/* ============================================
-   SCROLLBAR (Dark theme)
-   ============================================ */
-
-[data-theme='dark'] ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-[data-theme='dark'] ::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-[data-theme='dark'] ::-webkit-scrollbar-thumb {
-  background: #333333;
-  border-radius: 4px;
-}
-
-[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
-  background: #444444;
-}
-
-/* ============================================
-   HERO SECTIONS (for landing)
-   ============================================ */
-
-.hero--primary {
-  background: linear-gradient(135deg, #000000 0%, #111111 100%);
-}
-
-.hero__title {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-}
-
-/* ============================================
-   IMAGES & SCREENSHOTS
-   ============================================ */
+/* Images */
 
 .markdown img {
   border-radius: 8px;
-  border: 1px solid var(--ifm-toc-border-color);
-  margin: 1.5rem 0;
+  border: 1px solid var(--m-border);
+  margin: 24px 0;
 }
 
-/* ============================================
-   RESPONSIVE
-   ============================================ */
+/* Keycaps: Mercury's signature, here and in the app */
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  background: var(--m-card);
+  border: 1px solid var(--m-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 6px;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8em;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--m-text);
+  box-shadow: none;
+}
 
 @media (max-width: 996px) {
   .markdown h1 {
-    font-size: 2rem;
+    font-size: 1.875rem;
   }
 
   .markdown h2 {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
   }
-}
-
-/* ============================================
-   KEYBOARD SHORTCUTS STYLING
-   ============================================ */
-
-kbd {
-  background: var(--ifm-background-surface-color);
-  border: 1px solid var(--ifm-toc-border-color);
-  border-radius: 4px;
-  padding: 2px 6px;
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.85em;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-/* ============================================
-   HTTP METHOD BADGES
-   ============================================ */
-
-.method-badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.method-get {
-  background: rgba(34, 197, 94, 0.2);
-  color: #22c55e;
-}
-
-.method-post {
-  background: rgba(99, 102, 241, 0.2);
-  color: #6366f1;
-}
-
-.method-put {
-  background: rgba(245, 158, 11, 0.2);
-  color: #f59e0b;
-}
-
-.method-patch {
-  background: rgba(234, 179, 8, 0.2);
-  color: #eab308;
-}
-
-.method-delete {
-  background: rgba(239, 68, 68, 0.2);
-  color: #ef4444;
 }

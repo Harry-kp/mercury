@@ -101,10 +101,10 @@ pub fn code(s: impl Into<String>) -> RichText {
     RichText::new(s).font(mono(Text::SMALL)).color(theme().text)
 }
 
-/// Uppercase micro-label for section headers ("COLLECTION", "RECENT").
+/// Sentence-case label for a section header ("Variables", "Unsaved").
 pub fn section_label(s: &str) -> RichText {
-    RichText::new(s.to_uppercase())
-        .font(semibold(Text::MICRO))
+    RichText::new(s)
+        .font(semibold(Text::SMALL))
         .color(theme().text_faint)
 }
 
@@ -1571,9 +1571,10 @@ pub fn modal_scroll<R>(ui: &mut Ui, reserved: f32, add: impl FnOnce(&mut Ui) -> 
         .inner
 }
 
-/// A link in the accent color: a secondary action inside a panel.
+/// A link in the accent color, underlined because the accent is a neutral:
+/// a secondary action inside a panel.
 pub fn accent_link(ui: &mut Ui, text: impl Into<String>) -> Response {
-    link(ui, muted(text).color(theme().accent))
+    link(ui, muted(text).color(theme().accent).underline())
 }
 
 pub fn modal_buttons(ui: &mut Ui, confirm: &str, danger: bool) -> ModalAction {

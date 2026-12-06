@@ -63,29 +63,31 @@ const fn rgb(hex: u32) -> Color32 {
     Color32::from_rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8)
 }
 
-/// Graphite Violet: the app icon's graphite and violet. The work area
+/// Quicksilver: graphite and silver chrome with no accent hue, so the only
+/// color on screen is the traffic itself (methods, statuses, the response).
+/// The work area
 /// (`bg`) sits a step above the chrome (`panel`: sidebar, top and status
 /// bars), and code sits a step below it.
 pub const DARK: Theme = Theme {
-    bg: rgb(0x111116),
-    panel: rgb(0x0B0B0E),
-    card: rgb(0x17171D),
-    elevated: rgb(0x1D1D25),
-    input: rgb(0x0D0D11),
-    code: rgb(0x0C0C10),
-    hover: Color32::from_rgba_premultiplied(16, 16, 20, 16),
-    selected: Color32::from_rgba_premultiplied(40, 32, 66, 64),
+    bg: rgb(0x111113),
+    panel: rgb(0x0B0B0C),
+    card: rgb(0x18181B),
+    elevated: rgb(0x1F1F23),
+    input: rgb(0x0D0D0F),
+    code: rgb(0x0C0C0E),
+    hover: Color32::from_rgba_premultiplied(16, 16, 16, 16),
+    selected: Color32::from_rgba_premultiplied(30, 30, 32, 30),
 
-    border: rgb(0x22222B),
-    border_strong: rgb(0x33333F),
+    border: rgb(0x242428),
+    border_strong: rgb(0x36363C),
 
-    text: rgb(0xECECF1),
-    text_muted: rgb(0xA1A1B3),
-    text_faint: rgb(0x838397),
+    text: rgb(0xEDEDEF),
+    text_muted: rgb(0xA6A6AE),
+    text_faint: rgb(0x878790),
 
-    accent: rgb(0xA78BFA),
-    accent_hover: rgb(0xC4B5FD),
-    on_accent: rgb(0x140F24),
+    accent: rgb(0xD9D9DE),
+    accent_hover: rgb(0xF4F4F5),
+    on_accent: rgb(0x111113),
 
     success: rgb(0x4ADE80),
     warning: rgb(0xFBBF24),
@@ -95,46 +97,46 @@ pub const DARK: Theme = Theme {
     backdrop: Color32::from_black_alpha(110),
     methods: [
         rgb(0x4ADE80), // GET
-        rgb(0x818CF8), // POST
+        rgb(0x60A5FA), // POST
         rgb(0xFBBF24), // PUT
         rgb(0x2DD4BF), // PATCH
         rgb(0xFB7185), // DELETE
-        rgb(0xA1A1B3), // HEAD
+        rgb(0xA6A6AE), // HEAD
         rgb(0xFB923C), // OPTIONS
         rgb(0xA3E635), // CONNECT
-        rgb(0x8E8EA3), // TRACE
+        rgb(0x92929B), // TRACE
     ],
     syntax: Syntax {
-        key: rgb(0xC4B5FD),
-        string: rgb(0xE2E8F0),
-        number: rgb(0xF9A8D4),
-        boolean: rgb(0x93C5FD),
-        null: rgb(0x8E8EA3),
-        punct: rgb(0x8A8A9E),
+        key: rgb(0x9CCBF2),
+        string: rgb(0xE4E4E7),
+        number: rgb(0xF4B183),
+        boolean: rgb(0x7DD3B5),
+        null: rgb(0x92929B),
+        punct: rgb(0x8C8C95),
     },
 };
 
 /// The same direction in daylight: white work area, a faint graphite
-/// chrome, violet accent, and the dark palette's syntax hues deepened.
+/// chrome, a graphite accent, and the dark palette's syntax hues deepened.
 pub const LIGHT: Theme = Theme {
     bg: rgb(0xFFFFFF),
-    panel: rgb(0xF6F6F8),
+    panel: rgb(0xF6F6F7),
     card: rgb(0xFFFFFF),
     elevated: rgb(0xFFFFFF),
-    input: rgb(0xF4F4F7),
-    code: rgb(0xF6F6F9),
+    input: rgb(0xF4F4F5),
+    code: rgb(0xF7F7F8),
     hover: Color32::from_rgba_premultiplied(0, 0, 0, 10),
-    selected: Color32::from_rgba_premultiplied(18, 11, 38, 30),
+    selected: Color32::from_rgba_premultiplied(0, 0, 0, 18),
 
-    border: rgb(0xE6E6EC),
-    border_strong: rgb(0xCDCDD6),
+    border: rgb(0xE6E6E9),
+    border_strong: rgb(0xCFCFD4),
 
-    text: rgb(0x111116),
-    text_muted: rgb(0x4B4B5A),
-    text_faint: rgb(0x696978),
+    text: rgb(0x111113),
+    text_muted: rgb(0x4D4D55),
+    text_faint: rgb(0x6B6B73),
 
-    accent: rgb(0x6D45E0),
-    accent_hover: rgb(0x5A34C9),
+    accent: rgb(0x27272A),
+    accent_hover: rgb(0x3F3F46),
     on_accent: rgb(0xFFFFFF),
 
     success: rgb(0x047857),
@@ -145,22 +147,22 @@ pub const LIGHT: Theme = Theme {
     backdrop: Color32::from_black_alpha(45),
     methods: [
         rgb(0x15803D), // GET
-        rgb(0x4338CA), // POST
+        rgb(0x1D4ED8), // POST
         rgb(0xB45309), // PUT
         rgb(0x0F766E), // PATCH
         rgb(0xBE123C), // DELETE
-        rgb(0x52525E), // HEAD
+        rgb(0x52525B), // HEAD
         rgb(0xC2410C), // OPTIONS
         rgb(0x4D7C0F), // CONNECT
-        rgb(0x62627A), // TRACE
+        rgb(0x63636B), // TRACE
     ],
     syntax: Syntax {
-        key: rgb(0x6D28D9),
-        string: rgb(0x27272F),
-        number: rgb(0xBE185D),
-        boolean: rgb(0x1D4ED8),
-        null: rgb(0x62627A),
-        punct: rgb(0x6A6A7A),
+        key: rgb(0x1E5A9E),
+        string: rgb(0x27272A),
+        number: rgb(0xB4470C),
+        boolean: rgb(0x0F766E),
+        null: rgb(0x63636B),
+        punct: rgb(0x6B6B73),
     },
 };
 

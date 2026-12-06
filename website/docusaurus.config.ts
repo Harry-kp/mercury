@@ -4,7 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'Mercury',
-  tagline: 'The last API client you\'ll ever need',
+  tagline: 'A native API client for requests kept as plain files',
   favicon: 'img/favicon.ico',
 
   future: {
@@ -61,15 +61,6 @@ const config: Config = {
   themeConfig: {
     image: 'img/mercury-social-card.png',
 
-    // Announcement Bar
-    announcementBar: {
-      id: 'release_0_2_0',
-      content:
-        '🚀 Mercury v0.2.0 is out! <a target="_blank" rel="noopener noreferrer" href="https://github.com/Harry-kp/mercury/releases/tag/v0.2.0">Download Now</a>',
-      backgroundColor: 'var(--announcement-bg)',
-      textColor: 'var(--announcement-text)',
-      isCloseable: true,
-    },
 
     // Image Zoom Configuration
     zoom: {
@@ -172,11 +163,11 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Built with obsessive minimalism by Harry-kp. Open Source under MIT.`,
+      copyright: `MIT licensed. Made by Harry-kp.`,
     },
     prism: {
       theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      darkTheme: prismThemes.vsDark,
       additionalLanguages: ['bash', 'json', 'toml'],
     },
   } satisfies Preset.ThemeConfig,
