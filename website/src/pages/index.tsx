@@ -5,226 +5,158 @@ import Layout from '@theme/Layout';
 import CodeBlock from '@theme/CodeBlock';
 import styles from './index.module.css';
 
+const RELEASES = 'https://github.com/Harry-kp/mercury/releases';
+
+function Keys({ keys }: { keys: string[] }): ReactNode {
+  return (
+    <span className={styles.keys}>
+      {keys.map((k) => (
+        <kbd key={k}>{k}</kbd>
+      ))}
+    </span>
+  );
+}
+
+const FACTS: [string, string][] = [
+  ['0.3 s', 'from click to a working window'],
+  ['88 MB', 'of memory while it sits open'],
+  ['~8 MB', 'one native binary, no runtime'],
+];
+
+const NOT_HERE = [
+  ['No account', 'Nothing to sign up for or sign in to.'],
+  ['No cloud', 'Requests and secrets stay in the folder you opened.'],
+  ['No telemetry', 'Mercury makes no network calls except the ones you send.'],
+  ['Works offline', 'Everything but the request itself runs on your machine.'],
+  ['Open source', 'MIT licensed, built in Rust in the open on GitHub.'],
+];
+
 export default function Home(): ReactNode {
   return (
     <Layout
-      title="The last API client you'll ever need"
-      description="Instant startup. 60fps native UI. Zero monthly fees. A native API client that respects your time, your privacy, and your sanity.">
-
-      {/* Hero Section */}
-      <section className={styles.hero}>
-        <div className={styles.heroContainer}>
-          <div className={styles.heroBadge}>
-            <span className={styles.badgeDot}>●</span>
-            <span>v0.2.0 — Open Source</span>
-          </div>
-
-          <h1 className={styles.heroTitle}>
-            <span className={styles.line}>
-              <span className={styles.strike}>Sluggish</span> → <span className={styles.accent}>60fps</span>
-            </span>
-            <span className={styles.line}>
-              <span className={styles.strike}>$25/mo</span> → <span className={styles.accent}>$0</span>
-            </span>
-            <span className={styles.line}>
-              <span className={styles.strike}>3 sec</span> → <span className={styles.accent}>instant</span>
-            </span>
-          </h1>
-
-          <p className={styles.heroSub}>
-            Mercury is a native API client written in Rust. No Electron bloat. No cloud accounts.
-            No subscription fees. Just <code>⌘+Enter</code> and your request is sent.
-          </p>
-
-          <div className={styles.heroCta}>
-            <Link
-              className={styles.btnPrimary}
-              to="https://github.com/Harry-kp/mercury/releases">
-              ↓ Download Free
-            </Link>
-            <Link
-              className={styles.btnSecondary}
-              to="/docs/getting-started">
-              Read the Docs →
-            </Link>
-          </div>
-
-          <div className={styles.metrics}>
-            <div className={styles.metric}>
-              <div className={styles.metricValue}>60fps</div>
-              <div className={styles.metricLabel}>Native UI</div>
-            </div>
-            <div className={styles.metric}>
-              <div className={styles.metricValue}>~8MB</div>
-              <div className={styles.metricLabel}>Single binary</div>
-            </div>
-            <div className={styles.metric}>
-              <div className={styles.metricValue}>0</div>
-              <div className={styles.metricLabel}>Accounts</div>
-            </div>
-            <div className={styles.metric}>
-              <div className={styles.metricValue}>$0</div>
-              <div className={styles.metricLabel}>Forever</div>
+      title="A native API client for requests kept as files"
+      description="Mercury is a native desktop API client. Requests are plain JSON files in a folder you keep in git. Opens in 0.3 seconds, no account, no telemetry.">
+      <main className={styles.page}>
+        <section className={styles.hero}>
+          <div className={styles.heroText}>
+            <h1>Send HTTP requests from plain files in your repo</h1>
+            <p>
+              Mercury is a native desktop API client. Each request is a JSON file in a folder
+              you already keep in git, environments are <code>.env</code> files, and the app
+              opens in a third of a second.
+            </p>
+            <div className={styles.actions}>
+              <Link className={styles.primary} to={RELEASES}>
+                Download for free
+              </Link>
+              <Link className={styles.secondary} to="/docs/getting-started">
+                Read the docs
+              </Link>
             </div>
           </div>
-
-          {/* Hero Screenshot */}
-          <div className={styles.heroScreenshot}>
+          <figure className={styles.shot}>
             <img
               src={useBaseUrl('/img/screenshot.png')}
-              alt="Mercury App - 3-column layout showing sidebar, request editor, and response panel"
-              loading="lazy"
+              alt="Mercury with a folder of requests in the sidebar, a GET request in the editor and its JSON response"
+              width={2560}
+              height={1600}
             />
-          </div>
-        </div>
-      </section>
+            <figcaption>
+              <Keys keys={['⌘', '↵']} /> sends <span className={styles.dot}>·</span>
+              <Keys keys={['⌘', 'K']} /> finds any request or command
+            </figcaption>
+          </figure>
+        </section>
 
-      {/* Manifesto Section */}
-      <section className={styles.manifesto}>
-        <div className={styles.manifestoContainer}>
-          <div className={styles.manifestoLabel}>// The Philosophy</div>
-          <h2 className={styles.manifestoTitle}>
-            We said no to everything<br />that doesn't matter
-          </h2>
-          <p className={styles.manifestoText}>
-            While Postman adds AI assistants, team collaboration, and 47 features you'll never use,
-            <strong> we built the opposite</strong>. Mercury does one thing: send HTTP requests. Fast.
-            <br /><br />
-            Inspired by <strong>37signals</strong> and the Unix philosophy.
-            No accounts. No cloud. No tracking. No bloat. Your data stays on your machine, in plain text files
-            you can grep.
+        <section className={styles.facts}>
+          {FACTS.map(([value, label]) => (
+            <div key={value} className={styles.fact}>
+              <span className={styles.factValue}>{value}</span>
+              <span className={styles.factLabel}>{label}</span>
+            </div>
+          ))}
+          <p className={styles.factNote}>
+            Measured on an M-series MacBook, median of three warm launches.{' '}
+            <Link to="https://github.com/Harry-kp/mercury#how-it-compares">How it was measured</Link>
           </p>
+        </section>
 
-          <div className={styles.principles}>
-            <div className={styles.principle}>
-              <div className={styles.principleIcon}>⚡</div>
-              <h3>Native Performance</h3>
-              <p>GPU-accelerated 60fps rendering. Scrolling that feels like butter. This is what native means.</p>
-            </div>
-            <div className={styles.principle}>
-              <div className={styles.principleIcon}>📁</div>
-              <h3>Files, Not Databases</h3>
-              <p><strong>Live Two-Way Sync.</strong> Edit in VS Code, run in Mercury. Change a file, it updates instantly. No import/export.</p>
-            </div>
-            <div className={styles.principle}>
-              <div className={styles.principleIcon}>🔒</div>
-              <h3>Truly Local</h3>
-              <p>We don't have servers. We can't see your API keys even if we wanted to. Your secrets stay yours.</p>
-            </div>
-            <div className={styles.principle}>
-              <div className={styles.principleIcon}>⌨️</div>
-              <h3>Keyboard First</h3>
-              <p>⌘+Enter to send. ⌘+S to save. ⌘+K to search. Your hands stay on the keyboard where they belong.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Comparison Section */}
-      <section className={styles.comparison}>
-        <div className={styles.comparisonContainer}>
-          <h2 className={styles.comparisonTitle}>The honest comparison</h2>
-          <p className={styles.comparisonSub}>No trials, no seats, no sign-in.</p>
-
-          <div className={styles.comparisonTable}>
-            <div className={styles.comparisonHeader}>
-              <div></div>
-              <div>Postman</div>
-              <div>Insomnia</div>
-              <div className={styles.mercuryCol}>Mercury</div>
-            </div>
-            <div className={styles.comparisonRow}>
-              <div>Price (Pro)</div>
-              <div className={styles.bad}>$14-25/mo</div>
-              <div className={styles.warn}>$5-18/mo</div>
-              <div className={styles.good}>Free forever</div>
-            </div>
-            <div className={styles.comparisonRow}>
-              <div>Account Required</div>
-              <div className={styles.bad}>Yes</div>
-              <div className={styles.bad}>Yes</div>
-              <div className={styles.good}>No</div>
-            </div>
-            <div className={styles.comparisonRow}>
-              <div>Open Source</div>
-              <div className={styles.bad}>No</div>
-              <div className={styles.warn}>Partially</div>
-              <div className={styles.good}>100%</div>
-            </div>
-            <div className={styles.comparisonRow}>
-              <div>Telemetry</div>
-              <div className={styles.bad}>Yes</div>
-              <div className={styles.bad}>Yes</div>
-              <div className={styles.good}>None</div>
-            </div>
-            <div className={styles.comparisonRow}>
-              <div>Works Offline</div>
-              <div className={styles.warn}>Limited</div>
-              <div className={styles.warn}>Limited</div>
-              <div className={styles.good}>Always</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Code Section */}
-      <section className={styles.codeSection}>
-        <div className={styles.codeContainer}>
-          <h2>Your requests. Your files.</h2>
-          <p>No proprietary databases. Just plain text you can version control.</p>
-          <pre className={styles.codeBlock}>
-            <code>
-              <span className={styles.comment}># ~/api-tests/users/get-user.json</span>{'\n\n'}
-              <span className={styles.keyword}>GET</span> <span className={styles.string}>https://api.example.com/users/{'{{user_id}}'}</span>{'\n'}
-              <span className={styles.key}>Authorization</span>: <span className={styles.value}>Bearer {'{{token}}'}</span>{'\n'}
-              <span className={styles.key}>Accept</span>: <span className={styles.value}>application/json</span>{'\n\n'}
-              <span className={styles.comment}># Variables loaded from .env files. Git-friendly. Greppable.</span>
-            </code>
-          </pre>
-        </div>
-      </section>
-
-      {/* Download Section */}
-      <section className={styles.download}>
-        <div className={styles.downloadContainer}>
-          <h2 className={styles.downloadTitle}>Get Mercury</h2>
-          <p className={styles.downloadSub}>One download. No signup. No credit card.</p>
-
-          <div className={styles.downloadCards}>
-            <Link to="https://github.com/Harry-kp/mercury/releases" className={styles.downloadCard}>
-              <div className={styles.downloadIcon}>🍎</div>
-              <div className={styles.downloadPlatform}>macOS</div>
-              <div className={styles.downloadMeta}>Universal</div>
-            </Link>
-            <Link to="https://github.com/Harry-kp/mercury/releases" className={styles.downloadCard}>
-              <div className={styles.downloadIcon}>⊞</div>
-              <div className={styles.downloadPlatform}>Windows</div>
-              <div className={styles.downloadMeta}>x64</div>
-            </Link>
-            <Link to="https://github.com/Harry-kp/mercury/releases" className={styles.downloadCard}>
-              <div className={styles.downloadIcon}>🐧</div>
-              <div className={styles.downloadPlatform}>Linux</div>
-              <div className={styles.downloadMeta}>x64 / ARM64</div>
-            </Link>
-          </div>
-
-          <div className={styles.downloadAlt}>
-            <strong>Quick Install (macOS / Linux):</strong>
-            <CodeBlock language="bash">
-              {`curl --proto '=https' --tlsv1.2 -LsSf https://github.com/Harry-kp/mercury/releases/latest/download/mercury-installer.sh | sh`}
-            </CodeBlock>
-            <br />
-            <strong>Windows (PowerShell):</strong>
-            <CodeBlock language="powershell">
-              {`irm https://github.com/Harry-kp/mercury/releases/latest/download/mercury-installer.ps1 | iex`}
-            </CodeBlock>
-            <br />
-            <p style={{ fontSize: '0.9rem', opacity: 0.8 }}>
-              Then run: <code>mercury</code> — <Link to="/docs/getting-started#applications-folder">Want it in your Applications folder?</Link>
+        <section className={styles.files}>
+          <div className={styles.filesText}>
+            <h2>A request is a file you can read</h2>
+            <p>
+              A workspace is a folder, subfolders are collections, and every <code>.json</code>{' '}
+              file is one request. Grep it, diff it, review it in a pull request. Edit one in your
+              editor and Mercury picks up the change while it is open.
             </p>
+            <pre className={styles.tree}>
+              {'api/\n├── .env.dev\n├── .env.production\n├── users/\n│   ├── '}
+              <span className={styles.current}>create-user.json</span>
+              {'\n│   └── list-users.json\n└── health.json'}
+            </pre>
           </div>
-        </div>
-      </section>
+          <pre className={styles.file}>
+            <span className={styles.fileName}>users/create-user.json</span>
+            {'{\n  '}
+            <span className={styles.k}>"method"</span>: <span className={styles.post}>"POST"</span>
+            {',\n  '}
+            <span className={styles.k}>"url"</span>: "<span className={styles.v}>{'{{BASE_URL}}'}</span>/users"
+            {',\n  '}
+            <span className={styles.k}>"headers"</span>
+            {': {\n    '}
+            <span className={styles.k}>"Authorization"</span>: "Bearer <span className={styles.v}>{'{{TOKEN}}'}</span>"
+            {',\n    '}
+            <span className={styles.k}>"Content-Type"</span>: "application/json"
+            {'\n  },\n  '}
+            <span className={styles.k}>"body"</span>: "{'{\\"name\\": \\"Ada\\"}'}"
+            {'\n}'}
+          </pre>
+        </section>
+
+        <section className={styles.without}>
+          <h2>What Mercury leaves out</h2>
+          <dl>
+            {NOT_HERE.map(([term, detail]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className={styles.download}>
+          <h2>Install</h2>
+          <div className={styles.installs}>
+            <div>
+              <h3>macOS</h3>
+              <p>Universal build for Apple Silicon and Intel, through Homebrew.</p>
+              <CodeBlock language="bash">
+                {'brew trust --cask harry-kp/tap/mercury\nbrew install --cask harry-kp/tap/mercury'}
+              </CodeBlock>
+            </div>
+            <div>
+              <h3>Linux</h3>
+              <p>x64 and ARM64. The installer puts <code>mercury</code> in <code>~/.cargo/bin</code>.</p>
+              <CodeBlock language="bash">
+                {"curl --proto '=https' --tlsv1.2 -LsSf https://github.com/Harry-kp/mercury/releases/latest/download/mercury-installer.sh | sh"}
+              </CodeBlock>
+            </div>
+            <div>
+              <h3>Windows</h3>
+              <p>x64, from PowerShell.</p>
+              <CodeBlock language="powershell">
+                {'irm https://github.com/Harry-kp/mercury/releases/latest/download/mercury-installer.ps1 | iex'}
+              </CodeBlock>
+            </div>
+          </div>
+          <p className={styles.downloadNote}>
+            Mercury isn't signed by Apple or Microsoft, so the first launch shows a warning.{' '}
+            <Link to="/docs/getting-started">What your OS says and how to open it</Link>. Every
+            build is also on <Link to={RELEASES}>GitHub Releases</Link>.
+          </p>
+        </section>
+      </main>
     </Layout>
   );
 }

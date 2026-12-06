@@ -17,14 +17,13 @@ W, H, FPS = 1600, 1000, 30           # render size / rate
 SHOT = (3200, 2000)                   # captured app frame size (2x, so zooms stay sharp)
 
 # Mercury's own palette (src/ui/theme.rs) so the film matches the product
-BG        = (11, 13, 16)
-PANEL     = (18, 21, 25)
-INK       = (228, 232, 238)
-MUTED     = (152, 161, 174)
-ACCENT    = (167, 139, 250)
-ACCENT_HI = (196, 181, 253)
+BG        = (11, 11, 12)
+PANEL     = (17, 17, 19)
+INK       = (237, 237, 239)
+MUTED     = (166, 166, 174)
+ACCENT    = (217, 217, 222)
+ACCENT_HI = (244, 244, 245)
 GREEN     = (74, 222, 128)
-AMBER     = (251, 191, 36)
 ROSE      = (251, 113, 133)
 
 F = ROOT.parent.parent / "fonts"      # filled in by the caller
@@ -46,11 +45,6 @@ def ease_out(t):      # decelerate — for things arriving
 def ease_in_out(t):
     t = clamp(t)
     return 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
-
-def ease_out_back(t):
-    t = clamp(t)
-    c1, c3 = 1.70158, 2.70158
-    return 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2
 
 # ---------------------------------------------------------------- helpers
 _cache = {}
@@ -79,18 +73,8 @@ def shadow(size, r, blur, alpha):
     return layer.filter(ImageFilter.GaussianBlur(blur)), pad
 
 def backdrop(t):
-    """Slow aurora wash so static beats still breathe."""
-    bg = Image.new("RGB", (W, H), BG)
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(glow)
-    for i, (col, rx, ry, ph) in enumerate([
-            (ACCENT, 620, 430, 0.0), ((80, 140, 255), 520, 380, 2.1)]):
-        cx = W * (0.30 + 0.16 * math.sin(t * 0.35 + ph)) + i * 420
-        cy = H * (0.28 + 0.13 * math.cos(t * 0.29 + ph))
-        d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=col + (34,))
-    glow = glow.filter(ImageFilter.GaussianBlur(190))
-    bg = Image.alpha_composite(bg.convert("RGBA"), glow)
-    return bg.convert("RGB")
+    """The plain app background behind framed shots and title cards."""
+    return Image.new("RGB", (W, H), BG)
 
 def camera(frame, zoom, cx, cy):
     """Crop a window around (cx, cy) in 0..1 space and fill the canvas."""
@@ -124,7 +108,7 @@ def kinetic(canvas, xy, s, f, fill, t, anchor="la", stagger=0.022):
 
 def chip(canvas, xy, label, color, t):
     """A small pill that pops in — used to name what's on screen."""
-    p = ease_out_back(t / 0.42)
+    p = ease_out(t / 0.42)
     if p <= 0.01:
         return
     f = font(SEMI, 27)
@@ -172,7 +156,7 @@ def lower_third(canvas, text, color, t, kicker=None):
     bar_y = canvas.size[1] - 150
     underline(canvas, 88, bar_y - 4, 64, color, t, 6)
     if kicker:
-        draw_text(canvas, (88, bar_y + 22), kicker.upper(), font(SEMI, 22), color,
+        draw_text(canvas, (88, bar_y + 22), kicker, font(SEMI, 24), color,
                   alpha=int(230 * p), shift=int((1 - p) * 10))
         kinetic(canvas, (88, bar_y + 56), text, font(SEMI, 44), INK, t - 0.1)
     else:
@@ -205,7 +189,7 @@ def spotlight(canvas, box, t, color=ACCENT):
 
 def keycap(canvas, xy, keys, t):
     """⌘ K style keycaps that press in."""
-    p = ease_out_back(t / 0.4)
+    p = ease_out(t / 0.4)
     if p <= 0.01:
         return
     f = font(SEMI, 30)
@@ -247,18 +231,15 @@ def full(canvas, app_img):
 def sc_open(t, d):
     c = backdrop(t).convert("RGBA")
     # logo lands, then the wordmark and tagline rise
-    p = ease_out_back(t / 0.9)
-    size = int(150 * clamp(p, 0.01, 1.2))
+    size = 150
     lg = LOGO.resize((size, size), Image.LANCZOS)
-    glow = lg.filter(ImageFilter.GaussianBlur(26))
-    gy = int(H * 0.33) - size // 2
-    if t < 2.6:
-        c.alpha_composite(glow, (W // 2 - size // 2, gy))
+    lg.putalpha(lg.getchannel("A").point(lambda a: int(a * clamp(t / 0.5))))
+    gy = int(H * 0.33) - size // 2 + int((1 - ease_out(t / 0.6)) * 16)
     c.alpha_composite(lg, (W // 2 - size // 2, gy))
     kinetic(c, (W // 2, int(H * 0.50)), "Mercury", font(SEMI, 112), INK, t - 0.55, "ma", 0.0)
-    kinetic(c, (W // 2, int(H * 0.635)), "A fast, minimal API client", font(REG, 40), MUTED, t - 0.95, "ma")
+    kinetic(c, (W // 2, int(H * 0.635)), "A native API client", font(REG, 40), MUTED, t - 0.95, "ma")
     underline(c, W // 2 - 90, int(H * 0.72), 180, ACCENT, t - 1.35, 4)
-    kinetic(c, (W // 2, int(H * 0.775)), "Your requests are just files", font(REG, 32), ACCENT_HI, t - 1.6, "ma")
+    kinetic(c, (W // 2, int(H * 0.775)), "Requests are plain JSON files", font(REG, 32), ACCENT_HI, t - 1.6, "ma")
     if t > d - 0.5:                      # ease out of the card
         fade(c, (t - (d - 0.5)) / 0.5)
     return c
@@ -312,7 +293,7 @@ def sc_auth(t, d):
     f = int(t * 13)
     c = Image.new("RGBA", (W, H), BG + (255,))
     full(c, camera(shot("auth", f), 1.5, 0.36, 0.26))
-    lower_third(c, "Auth is a header you can read", AMBER, t - 0.4, "No hidden state")
+    lower_third(c, "Auth is a header you can read", ACCENT, t - 0.4, "No hidden state")
     return c
 
 def sc_palette(t, d):
@@ -343,13 +324,12 @@ def sc_end(t, d):
     size = 118
     lg = LOGO.resize((size, size), Image.LANCZOS)
     p = ease_out(t / 0.7)
-    c.alpha_composite(lg.filter(ImageFilter.GaussianBlur(24)), (W // 2 - size // 2, int(H * 0.235)))
     c.alpha_composite(lg, (W // 2 - size // 2, int(H * 0.235)))
     kinetic(c, (W // 2, int(H * 0.44)), "Small, boring, fast", font(SEMI, 74), INK, t - 0.3, "ma")
     # the install line, in a terminal-ish slab
     f = font(MONO, 34)
     d2 = ImageDraw.Draw(c)
-    cmd = "brew install Harry-kp/tap/mercury"
+    cmd = "brew install --cask harry-kp/tap/mercury"
     tw = text_w(d2, cmd, f)
     bw, bh = tw + 76, 78
     q = ease_out((t - 0.85) / 0.55)
@@ -357,8 +337,8 @@ def sc_end(t, d):
         x, y = (W - bw) // 2, int(H * 0.575) + int((1 - q) * 22)
         layer = Image.new("RGBA", c.size, (0, 0, 0, 0))
         ld = ImageDraw.Draw(layer)
-        ld.rounded_rectangle([x, y, x + bw, y + bh], 16, fill=(14, 17, 20, int(240 * q)),
-                             outline=(48, 55, 66, int(255 * q)), width=2)
+        ld.rounded_rectangle([x, y, x + bw, y + bh], 16, fill=(24, 24, 27, int(240 * q)),
+                             outline=(54, 54, 60, int(255 * q)), width=2)
         ld.text((x + 30, y + bh / 2), "$", font=f, fill=ACCENT + (int(255 * q),), anchor="lm")
         ld.text((x + 60, y + bh / 2), cmd, font=f, fill=INK + (int(255 * q),), anchor="lm")
         c.alpha_composite(layer)

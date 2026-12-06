@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A new look: graphite and silver instead of violet, in both themes. **Send** is a silver (light theme: graphite) button, the selected request and tab are a plain surface step, and the only colours left are the ones that mean something: HTTP methods, statuses and the response's JSON. POST is blue, so it no longer looks like a selection.
+- Section labels are in sentence case ("Variables", not "VARIABLES"), and in-panel links like **Bulk edit** are underlined.
+- A flat app icon: the same planet and ring in one silver on graphite, without the glossy gradient.
+- The website is rebuilt in the app's palette, with a current screenshot, the real request file format, and install steps for every platform.
+
 ### Fixed
 
 - An environment named with `..` (`.env.v1..v2`) was listed but couldn't be opened, edited or used.
