@@ -167,7 +167,10 @@ pub fn client() -> reqwest::blocking::Client {
 /// redirects only on the same host, so the skipped check reaches nothing else.
 pub fn client_with(check_certs: bool) -> reqwest::blocking::Client {
     // reqwest is built without a crypto provider (see Cargo.toml); use ring.
-    // Err only means one is already installed, which is fine.
+    // Err only means one is already installed, which is fine. rustls marks
+    // ring deprecated for lacking post-quantum key exchange; the only
+    // provider that has it, aws-lc-rs, costs 1.4 MB.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     let redirects = if check_certs {
         reqwest::redirect::Policy::limited(10)

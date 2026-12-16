@@ -3,7 +3,9 @@
 //! Everything here is filesystem-only (no UI state).
 
 use crate::model::{CollectionItem, RequestFile};
-use notify_debouncer_mini::{new_debouncer, notify, DebounceEventResult, Debouncer};
+use notify_debouncer_mini::{
+    new_debouncer, notify, DebounceEventResult, DebouncedEventBatch, Debouncer,
+};
 use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -345,8 +347,8 @@ pub fn watch(
     let mut debouncer = new_debouncer(
         Duration::from_millis(500),
         move |result: DebounceEventResult| match result {
-            Ok(events) if events.iter().any(|e| !hidden(&e.path)) => on_change(Ok(())),
-            Ok(_) => {}
+            Ok(DebouncedEventBatch::Events(events)) if events.iter().all(|e| hidden(&e.path)) => {}
+            Ok(_) => on_change(Ok(())),
             Err(e) => on_change(Err(format!("File watcher error: {e}"))),
         },
     )
